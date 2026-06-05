@@ -1,0 +1,14 @@
+﻿.divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: #bfbfbf;
+    font-weight: bold;
+}
+
+.divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #bfbfbf;
+    margin: 0 10px;
+}

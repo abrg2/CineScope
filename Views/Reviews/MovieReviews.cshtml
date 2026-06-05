@@ -1,0 +1,72 @@
+@model List<CineScope.Models.ReviewModel>
+@{
+    ViewData["Title"] = "Reviews for " + ViewBag.MovieTitle;
+}
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2>Reviews for @ViewBag.MovieTitle</h2>
+    </div>
+    <div class="col-md-4 text-end">
+        @if (User?.Identity?.IsAuthenticated ?? false)
+        {
+            <a class="btn btn-primary" href="/Reviews/Create?movieId=@ViewBag.MovieId">Write a Review</a>
+        }
+        else
+        {
+            <small class="text-muted">Sign in to write a review</small>
+        }
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">
+        No reviews yet. @if (User?.Identity?.IsAuthenticated ?? false) { <a href="/Reviews/Create?movieId=@ViewBag.MovieId">Be the first to review!</a> }
+    </div>
+}
+else
+{
+    @foreach (var review in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="card-title">@review.User.UserName</h5>
+                        <div class="rating">
+                            @for (int i = 0; i < 5; i++)
+                            {
+                                if (i < review.Rating)
+                                {
+                                    <span class="text-warning">★</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">☆</span>
+                                }
+                            }
+                        </div>
+                        <small class="text-muted">@review.CreatedAt.ToString("MMMM d, yyyy")</small>
+                    </div>
+                    @if (User?.Identity?.IsAuthenticated ?? false)
+                    {
+                        var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+                        if (currentUserId == review.UserId || User.IsInRole("Admin"))
+                        {
+                            <div>
+                                <a class="btn btn-sm btn-outline-secondary" href="/Reviews/Edit/@review.Id">Edit</a>
+                                <form asp-controller="Reviews" asp-action="DeleteConfirmed" asp-route-id="@review.Id" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this review?');">Delete</button>
+                                </form>
+                            </div>
+                        }
+                    }
+                </div>
+                <p class="card-text mt-3">@review.Content</p>
+            </div>
+        </div>
+    }
+}
+
+<a class="btn btn-secondary" href="/Movies/Details/@ViewBag.MovieId">Back to Movie</a>

@@ -1,0 +1,46 @@
+@model CineScope.Models.ReviewModel
+@{
+    ViewData["Title"] = "Write a Review";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h2>Write a Review</h2>
+        <form asp-action="Create" method="post">
+            <input type="hidden" name="movieId" value="@ViewBag.MovieId" />
+
+            <div class="mb-3">
+                <label asp-for="Rating" class="form-label">Rating</label>
+                <div>
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" asp-for="Rating" value="@i" id="rating@i" />
+                            <label class="form-check-label" for="rating@i">
+                                @for (int j = 0; j < i; j++) { <span class="text-warning">★</span> }
+                            </label>
+                        </div>
+                    }
+                </div>
+                <span asp-validation-for="Rating" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Content" class="form-label">Your Review</label>
+                <textarea asp-for="Content" class="form-control" rows="5" required></textarea>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Submit Review</button>
+                <a class="btn btn-secondary" href="/Reviews/MovieReviews?movieId=@ViewBag.MovieId">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

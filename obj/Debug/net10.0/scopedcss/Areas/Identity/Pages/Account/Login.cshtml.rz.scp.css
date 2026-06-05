@@ -1,0 +1,14 @@
+.divider[b-aameh9qbi7] {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: #bfbfbf;
+    font-weight: bold;
+}
+
+.divider[b-aameh9qbi7]::before, .divider[b-aameh9qbi7]::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #bfbfbf;
+    margin: 0 10px;
+}
